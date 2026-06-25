@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Respect users who've asked for less motion */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Visible keyboard focus ring everywhere */
+  :focus-visible {
+    outline: 2px solid #f2b705;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: rgba(242, 183, 5, 0.35);
+  }
+}
+
+@layer components {
+  /* Eyebrow-style mono label used as a section marker, e.g. `$ cat skills.json` */
+  .eyebrow {
+    @apply font-mono text-xs sm:text-sm tracking-wide text-amber-600 dark:text-amber-400;
+  }
+
+  /* Glass panel used for cards, nav, and overlays */
+  .glass {
+    @apply bg-white/60 dark:bg-ink-800/50 backdrop-blur-xl border border-ink-900/5 dark:border-white/10;
+  }
+
+  .section-padding {
+    @apply px-6 sm:px-10 lg:px-24;
+  }
+
+  .grid-bg {
+    @apply bg-grid-light dark:bg-grid-dark bg-grid;
+  }
+}
